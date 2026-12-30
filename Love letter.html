@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year letter for you</title>
+<meta name="claude:search" content="An animated New Year love letter. Tap the sealed envelope and it opens, the letter slides out, and fireworks fall across a pink background with water lilies and a kitten.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;--sky:#ffd3e2;--env:#e8659a;--flap:#f27eae;--paper:#fff8fb;--ink:#4a1f35;--gold:#ffe08a;--title:#a3195b;--text:#4a1f35}
+@media(prefers-color-scheme:dark){:root{--sky:#4d1735;--title:#ffb3d1;--text:#fff0f6}}
+.lily{position:fixed;width:150px;bottom:env(safe-area-inset-bottom,0px);pointer-events:none;z-index:-1;animation:float 5s ease-in-out infinite}
+.cat{width:110px;flex:none;margin-top:12px}
+*{box-sizing:inherit;margin:0;padding:0}
+body{isolation:isolate;background:var(--sky);color:var(--text);padding-bottom:110px!important;font-family:Lora,Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden}
+h1{font:400 2.6rem/1.2 Parisienne,cursive;color:var(--title);text-align:center}
+#env{position:relative;width:min(320px,88vw);height:210px;margin:56px 0 24px;border:0;background:none;cursor:pointer;perspective:800px;animation:float 3s ease-in-out infinite}
+#env span{position:absolute;display:block}
+.back{inset:0;background:#c9467c;border-radius:6px}
+.note{left:6%;right:6%;top:16px;height:180px;background:var(--paper);color:var(--ink);font:2rem Parisienne,cursive;padding-top:24px;text-align:center;z-index:2;transition:transform .9s .6s}
+.front{inset:0;background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3;border-radius:0 0 6px 6px}
+.flap{left:0;right:0;top:0;height:60%;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .6s,z-index 0s .3s}
+.seal{left:calc(50% - 28px);top:96px;width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--env);font:28px/56px serif;z-index:5;transition:opacity .3s}
+.open{animation:none!important}
+.open .flap{transform:rotateX(180deg);z-index:1!important}
+.open .seal{opacity:0}
+.open .note{transform:translateY(-100px)}
+#letter{display:none;width:min(440px,100%);background:var(--paper);color:var(--ink);padding:32px 26px;border-radius:4px;line-height:1.8;animation:rise 1s both}
+#letter h2{font:400 2.1rem Parisienne,cursive;color:var(--env)}
+#letter p{margin-top:14px}
+#letter .sign{font:1.8rem Parisienne,cursive;text-align:right}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lily" viewBox="0 0 120 90"><ellipse cx="60" cy="70" rx="58" ry="17" fill="#5fae84"/><path id="p" d="M60 68Q42 40 60 12Q78 40 60 68" fill="#ff9fc4" stroke="#d9528c"/><use href="#p" transform="rotate(-38 60 68)"/><use href="#p" transform="rotate(38 60 68)"/><use href="#p" transform="rotate(-72 60 68)"/><use href="#p" transform="rotate(72 60 68)"/><path d="M60 68Q50 52 60 36Q70 52 60 68" fill="#ffd6e7"/><circle cx="60" cy="64" r="6" fill="#ffd34d"/></symbol></svg>
+<svg class="lily" style="left:-20px" viewBox="0 0 120 90" aria-hidden="true"><use href="#lily"/></svg>
+<svg class="lily" style="right:-20px;animation-delay:-2s" viewBox="0 0 120 90" aria-hidden="true"><use href="#lily"/></svg>
+<svg class="cat" viewBox="0 0 100 100" role="img" aria-label="A little kitten smiling"><path d="M18 48L20 8L45 26ZM82 48L80 8L55 26Z" fill="#e9a15f"/><ellipse cx="50" cy="58" rx="38" ry="34" fill="#f4b878"/><path d="M42 27l3 13M50 25v15M58 27l-3 13" stroke="#b96d33" stroke-width="4" stroke-linecap="round"/><path d="M28 56q7-8 14 0M58 56q7-8 14 0M42 70q4 6 8 0q4 6 8 0" fill="none" stroke="#4a1f35" stroke-width="3" stroke-linecap="round"/><path d="M46 63h8l-4 5z" fill="#d9528c"/></svg>
+<h1>Happy New Year, my love</h1>
+<button id="env" aria-label="Open your letter">
+<span class="back"></span><span class="note">For you ♥</span><span class="front"></span><span class="flap"></span><span class="seal">♥</span>
+</button>
+<p id="hint">Tap the envelope</p>
+<article id="letter">
+<h2>My dearest,</h2>
+<p>Another year is ending, and when I look back at it, my favorite parts all have you in them.</p>
+<p>Thank you for your laugh, for your patience with me, and for making ordinary days feel like something worth remembering.</p>
+<p>In 2027, I want more of it all: more slow mornings, more silly jokes, more holding your hand for no reason. I want to cheer for your dreams and be there on the hard days too.</p>
+<p>If I get one wish at midnight, I don’t need to think about it. It’s you, this year and the next one.</p>
+<p class="sign">Happy New Year. I love you.<br>Yours, always ♥</p>
+</article>
+<script>
+const env=document.getElementById('env'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function burst(){
+ const x=Math.random()*innerWidth,y=Math.random()*innerHeight*.5,c=['#ffc93c','#ff4f93','#ffffff','#c46bd6'][Math.random()*4|0];
+ for(let i=0;i<24;i++){
+  const s=document.createElement('i'),a=i/24*6.283,r=60+Math.random()*50;
+  s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${c}`;document.body.append(s);
+  s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px)`,opacity:0}],{duration:1400,easing:'ease-out'}).onfinish=()=>s.remove();
+ }
+}
+env.onclick=()=>{
+ env.onclick=null;env.classList.add('open');document.getElementById('hint').remove();
+ if(!still){let n=0;const t=setInterval(()=>{burst();if(++n>10)clearInterval(t)},450)}
+ setTimeout(()=>{env.style.display='none';document.getElementById('letter').style.display='block'},still?0:2200);
+};
+</script>
+</body>
+</html>
